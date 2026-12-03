@@ -10,6 +10,8 @@
   <a href="#how-it-works"><img src="assets/btn-how-it-works.svg" alt="How the 3 Layers Work" height="36" /></a>
   &nbsp;
   <a href="#deploy-gcp"><img src="assets/btn-deploy.svg" alt="Deploy on Google Cloud" height="36" /></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/abhakare/"><img src="assets/btn-linkedin.svg" alt="Connect on LinkedIn" height="36" /></a>
 </p>
 
 <p>
@@ -124,9 +126,86 @@ You will see a green **`LIVE GCP`** badge in the top bar confirming every chat u
 ---
 
 <a id="deploy-gcp"></a>
-## ☁ Deploy Full Stack on Google Cloud (Cloud Run + Load Balancer + Cloud Armor)
+## ☁ Run on Google Cloud — Without Any Script!
 
-To enforce **real Google Cloud Armor** at Google's global network edge in front of Cloud Run, run [deploy_gcp.sh](deploy_gcp.sh):
+You do **not** need to run any shell script to deploy this on Google Cloud. Pick either **100% Point-and-Click in the Browser Console** or **1-Click Cloud Shell Web Preview**:
+
+---
+
+### Way 1: 100% Point-and-Click in Google Cloud Console (Zero Scripts, Zero Terminal)
+
+#### Step 1 — Turn On the Required APIs
+1. Open the **[Google Cloud Console](https://console.cloud.google.com/)** and go to **APIs &amp; Services &rarr; Library**.
+2. Search for and click **Enable** on:
+   - **Model Armor API**
+   - **Vertex AI API**
+   - **Cloud Run Admin API**
+   - **Compute Engine API**
+
+#### Step 2 — Create the 2 Model Armor Templates in the Console
+1. In the Console search bar, go to **Security &rarr; Model Armor** and click **Create template**:
+   - **Template 1:**
+     - **Template ID:** `block-unsafe-prompts`
+     - **Region:** `us-central1`
+     - **Detections:** Check **Prompt injection and jailbreaking detection**, **Malicious URL detection**, and **Responsible AI** &rarr; click **Create**.
+   - **Template 2:**
+     - **Template ID:** `data-loss-prevention`
+     - **Region:** `us-central1`
+     - **Detections:** Check **Sensitive data protection** (uncheck the others) &rarr; click **Create**.
+
+#### Step 3 — Deploy Directly from GitHub in Cloud Run (No CLI Needed)
+1. Go to **Cloud Run &rarr; Create service**.
+2. Choose **Continuously deploy from a repository** &rarr; click **Set up with Cloud Build** &rarr; connect GitHub and pick **`bhakareashutosh/denial-of-wallet`** (branch `main`, Build Type: **Dockerfile**).
+3. Configure the service settings:
+   - **Region:** `us-central1`
+   - **Authentication:** *Allow unauthenticated invocations*
+   - **Ingress:** *Internal* + check *Allow traffic from external Application Load Balancers*
+4. Expand **Container(s), Volumes, Networking, Security &rarr; Variables &amp; Secrets** and add these Environment Variables:
+   - `GCP_PROJECT_ID` = *your project ID*
+   - `GOOGLE_CLOUD_PROJECT` = *your project ID*
+   - `GOOGLE_GENAI_USE_VERTEXAI` = `TRUE`
+   - `GOOGLE_CLOUD_LOCATION` = `global`
+   - `CLOUD_ARMOR_AT_EDGE` = `true`
+5. Click **Create**!
+
+#### Step 4 — Add Cloud Armor Rate-Limiting &amp; Load Balancer in the Console
+1. Go to **Network Security &rarr; Cloud Armor policies &rarr; Create policy**:
+   - **Name:** `agent-denial-of-wallet-policy` | **Policy type:** *Backend security policy* | **Scope:** *Global*
+   - Add **Rule 1 (Priority `900` — Require Agent ID):** Advanced mode expression `request.path.startsWith('/chat') && (!has(request.headers['x-agent-id']) || request.headers['x-agent-id'] == '')` &rarr; Action: **Deny (`403`)**.
+   - Add **Rule 2 (Priority `1000` — Ban Runaway Loops):** Action: **Rate-based ban**, match `/chat`, Threshold: **10 requests / 60 sec**, Ban duration: **60 sec**, Exceed action: **Deny (`429`)**, Enforce on key: **HTTP Header** &rarr; Header name: `x-agent-id`.
+   - Add **Rule 3 (Priority `1100` — Smooth Bursts):** Action: **Throttle**, match `/chat`, Threshold: **5 requests / 60 sec**, Exceed action: **Deny (`429`)**, Enforce on key: **HTTP Header** &rarr; Header name: `x-agent-id`.
+   - Click **Create policy**.
+2. Open your Cloud Run service &rarr; **Integrations tab &rarr; Add Integration &rarr; Google Cloud Load Balancing**, attach `agent-denial-of-wallet-policy`, and click **Save**. Google Cloud gives you a live Global IP protected at the edge!
+
+---
+
+### Way 2: 1-Click Run in Google Cloud Shell (Browser Web Preview)
+
+Want to test against your real Model Armor templates and Vertex AI right inside your browser in under 60 seconds (just like the Google Codelab)?
+
+<p>
+  <a href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/bhakareashutosh/denial-of-wallet&amp;cloudshell_open_in_editor=README.md">
+    <img src="assets/btn-cloudshell.svg" alt="Open in Google Cloud Shell" height="38" />
+  </a>
+</p>
+
+1. Create the 2 templates (`block-unsafe-prompts` and `data-loss-prevention`) in **Security &rarr; Model Armor** (Step 2 above).
+2. Click **Open in Google Cloud Shell** above — Google automatically clones this repository for you.
+3. In the Cloud Shell terminal, run:
+   ```bash
+   pip install -r requirements.txt
+   export GCP_PROJECT_ID=$(gcloud config get-value project)
+   python3 app.py
+   ```
+4. Click the **Web Preview** icon in the top-right of Cloud Shell &rarr; **Preview on port 8080**!
+
+---
+
+### Way 3 (Optional): Automated CLI Setup via `deploy_gcp.sh`
+
+<details>
+<summary><b>🔘 Prefer a single automated command? Click to expand <code>deploy_gcp.sh</code> instructions</b></summary>
+<br/>
 
 ```bash
 export PROJECT_ID="YOUR_PROJECT_ID"
@@ -134,17 +213,7 @@ export LOCATION="us-central1"
 bash deploy_gcp.sh
 ```
 
-<details>
-<summary><b>🔘 Click to see what <code>deploy_gcp.sh</code> builds step-by-step in plain English</b></summary>
-<br/>
-
-1. **Creates 2 Model Armor Templates** (`block-unsafe-prompts` and `data-loss-prevention`) in `us-central1`.
-2. **Creates a Global Cloud Armor Security Policy** (`agent-denial-of-wallet-policy`) with:
-   - Rule `900`: Blocks `/chat` requests missing `X-Agent-ID` (`HTTP 403`).
-   - Rule `1000`: Bans any `X-Agent-ID` exceeding `10 req/min` for `60s` (`rate-based-ban` &rarr; `HTTP 429`).
-   - Rule `1100`: Throttles any `X-Agent-ID` exceeding `5 req/min` (`throttle` &rarr; `HTTP 429`).
-3. **Deploys the Container to Cloud Run** (`denial-of-wallet-app`), scaling down to `0` instances when idle so it costs nothing while sitting unused, and locking ingress to `--ingress=internal-and-cloud-load-balancing` so nobody can bypass Cloud Armor.
-4. **Creates a Global External Application Load Balancer** and attaches the Cloud Armor security policy to its backend service.
+Builds all templates, the Cloud Armor policy (`Rule 900`, `Rule 1000`, `Rule 1100`), the Cloud Run service (`min-instances=0`), and the Global External Application Load Balancer automatically.
 
 </details>
 
@@ -170,11 +239,24 @@ bash deploy_gcp.sh
 pytest -v
 ```
 
+## Author &amp; Connect
+
+Built by **Ashutosh Bhakare** — feel free to reach out for questions, feedback, or collaborations on Google Cloud AI Security &amp; FinOps:
+
+<p>
+  <a href="https://www.linkedin.com/in/abhakare/"><img src="assets/btn-linkedin.svg" alt="Connect with Ashutosh Bhakare on LinkedIn" height="36" /></a>
+  &nbsp;
+  <b><a href="https://www.linkedin.com/in/abhakare/">linkedin.com/in/abhakare</a></b>
+</p>
+
+---
+
 <div align="center">
-  <br/>
   <a href="#quickstart"><img src="assets/btn-quickstart.svg" alt="Quickstart" height="34" /></a>
   &nbsp;
   <a href="#how-it-works"><img src="assets/btn-how-it-works.svg" alt="How It Works" height="34" /></a>
   &nbsp;
   <a href="#deploy-gcp"><img src="assets/btn-deploy.svg" alt="Deploy on Google Cloud" height="34" /></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/abhakare/"><img src="assets/btn-linkedin.svg" alt="Connect on LinkedIn" height="34" /></a>
 </div>
