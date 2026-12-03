@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="226" height="38" viewBox="0 0 226 38">
+  <rect x="1" y="1" width="224" height="36" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="113" y="24" text-anchor="middle" style="font:700 12.5px 'Segoe UI',Roboto,Arial,sans-serif;fill:#b06000;">☁ Deploy on Google Cloud</text>
+</svg>

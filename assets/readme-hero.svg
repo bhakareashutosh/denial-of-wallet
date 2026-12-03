@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="100%" role="img" aria-label="Stopping Denial of Wallet and Securing AI Applications">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#eef4fe"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 30px 'Segoe UI', Roboto, Arial, sans-serif; fill: #1a73e8; }
+      .sub   { font: 400 15px 'Segoe UI', Roboto, Arial, sans-serif; fill: #3c4043; }
+      .pill  { font: 700 11.5px 'Segoe UI', Roboto, Arial, sans-serif; letter-spacing: 0.04em; }
+      .cardT { font: 700 13px 'Segoe UI', Roboto, Arial, sans-serif; fill: #202124; }
+      .cardS { font: 400 12px 'Segoe UI', Roboto, Arial, sans-serif; fill: #5f6368; }
+      @keyframes meterAnim {
+        0%   { width: 35px; fill: #34a853; }
+        40%  { width: 205px; fill: #ea4335; }
+        55%  { width: 205px; fill: #ea4335; }
+        80%  { width: 55px; fill: #34a853; }
+        100% { width: 55px; fill: #34a853; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      .bar { animation: meterAnim 6.5s infinite ease-in-out; }
+      .dot { animation: pulse 1.6s infinite ease-in-out; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="260" rx="16" fill="url(#bg)" stroke="#d2e3fc" stroke-width="2"/>
+  <rect x="0" y="0" width="8" height="260" rx="4" fill="#4285f4"/>
+
+  <!-- Google Cloud 4-color dots -->
+  <circle cx="42" cy="38" r="6" fill="#4285f4"/>
+  <circle cx="60" cy="38" r="6" fill="#ea4335"/>
+  <circle cx="78" cy="38" r="6" fill="#fbbc05"/>
+  <circle cx="96" cy="38" r="6" fill="#34a853"/>
+  <text x="114" y="43" class="pill" fill="#5f6368">GOOGLE CLOUD AI SECURITY &amp; FINOPS DEMO</text>
+
+  <text x="38" y="88" class="title">Stopping "Denial of Wallet" in AI Agents</text>
+  <text x="38" y="118" class="sub">A runaway AI agent won't crash your server — it will quietly drain your cloud budget.</text>
+  <text x="38" y="142" class="sub">Protected end-to-end with Cloud Armor, Two-Way Model Armor, and Google ADK.</text>
+
+  <!-- 3 Simple Layer Cards -->
+  <rect x="38" y="168" width="196" height="68" rx="10" fill="#ffffff" stroke="#aecbfa"/>
+  <text x="52" y="192" class="cardT" fill="#1a73e8">1. Cloud Armor (Edge)</text>
+  <text x="52" y="212" class="cardS">Speed-limits &amp; bans rogue</text>
+  <text x="52" y="227" class="cardS">agents by X-Agent-ID</text>
+
+  <rect x="248" y="168" width="206" height="68" rx="10" fill="#ffffff" stroke="#ceead6"/>
+  <text x="262" y="192" class="cardT" fill="#1e8e3e">2. Model Armor (2-Way)</text>
+  <text x="262" y="212" class="cardS">Scans prompts IN &amp; replies</text>
+  <text x="262" y="227" class="cardS">OUT for attacks &amp; PII</text>
+
+  <rect x="468" y="168" width="202" height="68" rx="10" fill="#ffffff" stroke="#feefc3"/>
+  <text x="482" y="192" class="cardT" fill="#b06000">3. Google ADK (2-Way)</text>
+  <text x="482" y="212" class="cardS">Caps calls, token budget</text>
+  <text x="482" y="227" class="cardS">&amp; stuck loops on Gemini</text>
+
+  <!-- Live Budget Widget on Right -->
+  <rect x="696" y="34" width="272" height="198" rx="12" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+  <circle cx="718" cy="58" r="5" fill="#34a853" class="dot"/>
+  <text x="730" y="62" class="pill" fill="#1e8e3e">LIVE PROTECTION METER</text>
+
+  <text x="714" y="94" class="cardT">Token Spend Rate</text>
+  <rect x="714" y="106" width="234" height="14" rx="7" fill="#f1f3f4"/>
+  <rect x="714" y="106" width="60" height="14" rx="7" fill="#34a853" class="bar"/>
+
+  <rect x="714" y="136" width="234" height="36" rx="7" fill="#e6f4ea"/>
+  <text x="726" y="159" class="pill" fill="#1e8e3e">✔ Good Users (alice): 200 OK</text>
+
+  <rect x="714" y="180" width="234" height="36" rx="7" fill="#fce8e6"/>
+  <text x="726" y="203" class="pill" fill="#a50e0e">✖ Runaway Loop: 429 BANNED ($0)</text>
+</svg>

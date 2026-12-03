@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 300" width="100%" role="img" aria-label="How a message travels through all 3 safety layers">
+  <defs>
+    <style>
+      .h { font: 700 14px 'Segoe UI', Roboto, Arial, sans-serif; fill: #202124; }
+      .s { font: 400 12px 'Segoe UI', Roboto, Arial, sans-serif; fill: #5f6368; }
+      .b { font: 700 11px ui-monospace, Consolas, monospace; }
+      @keyframes moveDash { to { stroke-dashoffset: -24; } }
+      .flow-blue  { stroke: #4285f4; stroke-width: 2.5; stroke-dasharray: 7 5; animation: moveDash 0.9s linear infinite; }
+      .flow-green { stroke: #34a853; stroke-width: 2.5; stroke-dasharray: 7 5; animation: moveDash 0.9s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="1020" height="300" rx="14" fill="#ffffff" stroke="#dadce0" stroke-width="1.8"/>
+  <text x="26" y="34" class="h" style="font-size:16px;fill:#1a73e8;">How Every Message Travels Through the 3 Safety Layers</text>
+
+  <!-- Step 1: User / Agent -->
+  <rect x="24" y="64" width="170" height="196" rx="12" fill="#f8f9fa" stroke="#dadce0"/>
+  <text x="38" y="92" class="b" fill="#5f6368">CALLER</text>
+  <text x="38" y="114" class="h">User or AI Agent</text>
+  <text x="38" y="138" class="s">Sends message with</text>
+  <text x="38" y="156" class="b" fill="#1a73e8">X-Agent-ID</text>
+  <text x="38" y="182" class="s">• alice@acme.com</text>
+  <text x="38" y="202" class="s">• support-agent-01</text>
+  <text x="38" y="222" class="s">• runaway-agent-07</text>
+
+  <!-- Step 2: Cloud Armor -->
+  <rect x="232" y="64" width="194" height="196" rx="12" fill="#eef4fe" stroke="#4285f4" stroke-width="1.6"/>
+  <text x="246" y="92" class="b" fill="#1a73e8">LAYER 1: FRONT DOOR</text>
+  <text x="246" y="114" class="h">Cloud Armor Edge</text>
+  <text x="246" y="138" class="s">• No ID? → 403 Blocked</text>
+  <text x="246" y="160" class="s">• &gt;5/min → 429 Slow down</text>
+  <text x="246" y="182" class="s">• &gt;10/min → 429 Banned</text>
+  <rect x="246" y="204" width="166" height="34" rx="6" fill="#e6f4ea"/>
+  <text x="256" y="225" class="b" fill="#1e8e3e">Stops floods at $0 cost</text>
+
+  <!-- Step 3: Model Armor -->
+  <rect x="464" y="64" width="212" height="196" rx="12" fill="#e6f4ea" stroke="#34a853" stroke-width="1.6"/>
+  <text x="478" y="92" class="b" fill="#1e8e3e">LAYER 2: TWO-WAY SCANNER</text>
+  <text x="478" y="114" class="h">Model Armor</text>
+  <text x="478" y="138" class="s">1. IN: Blocks jailbreaks,</text>
+  <text x="478" y="156" class="s">   bad links &amp; unsafe text</text>
+  <text x="478" y="180" class="s">2. OUT: Masks leaked cards</text>
+  <text x="478" y="198" class="b" fill="#b06000">   [CREDIT_CARD_NUMBER]</text>
+  <rect x="478" y="212" width="184" height="30" rx="6" fill="#ffffff"/>
+  <text x="488" y="231" class="b" fill="#1e8e3e">Protects prompt &amp; reply</text>
+
+  <!-- Step 4: ADK + Gemini -->
+  <rect x="714" y="64" width="280" height="196" rx="12" fill="#fef7e0" stroke="#fbbc05" stroke-width="1.6"/>
+  <text x="730" y="92" class="b" fill="#b06000">LAYER 3: AGENT SEATBELT + AI</text>
+  <text x="730" y="114" class="h">Google ADK + Gemini 3.8 Flash</text>
+  <text x="730" y="138" class="s">• Pre-check: max 4 LLM calls</text>
+  <text x="730" y="158" class="s">• Pre-check: $0.05 session cap</text>
+  <text x="730" y="178" class="s">• Stops 3x stuck repeat loops</text>
+  <text x="730" y="198" class="s">• Post-check: logs exact tokens</text>
+  <rect x="730" y="212" width="246" height="30" rx="6" fill="#ffffff"/>
+  <text x="742" y="231" class="b" fill="#1a73e8">Vertex AI (gemini-3.8-flash)</text>
+
+  <!-- Animated connectors -->
+  <line x1="194" y1="162" x2="232" y2="162" class="flow-blue"/>
+  <line x1="426" y1="162" x2="464" y2="162" class="flow-blue"/>
+  <line x1="676" y1="146" x2="714" y2="146" class="flow-green"/>
+  <line x1="714" y1="184" x2="676" y2="184" class="flow-green"/>
+</svg>
